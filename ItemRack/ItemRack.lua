@@ -4398,12 +4398,12 @@ function ItemRack.PlayerCanWear(invslot,bag,slot,diagnostic)
 	local found = false
 	local txt = false
 
-	local i=1
-	while _G["ItemRackTooltipTextLeft"..i] do
+	local clearIndex=1
+	while _G["ItemRackTooltipTextLeft"..clearIndex] do
 		-- ClearLines doesn't remove colors, manually remove them
-		_G["ItemRackTooltipTextLeft"..i]:SetTextColor(0,0,0)
-		_G["ItemRackTooltipTextRight"..i]:SetTextColor(0,0,0)
-		i=i+1
+		_G["ItemRackTooltipTextLeft"..clearIndex]:SetTextColor(0,0,0)
+		_G["ItemRackTooltipTextRight"..clearIndex]:SetTextColor(0,0,0)
+		clearIndex=clearIndex+1
 	end
 	ItemRackTooltip:SetBagItem(bag,slot)
 
@@ -6204,10 +6204,10 @@ function ItemRack.BuildMenu(id,menuInclude,masqueGroup,viewKey)
 			elseif not isPinned and ItemRackButtonMenu then
 				ItemRackButtonMenu:Hide()
 			end
-			local i = #(targetItems)+1
-			while _G[prefix..i] do
-				_G[prefix..i]:Hide()
-				i=i+1
+			local hideIndex = #(targetItems)+1
+			while _G[prefix..hideIndex] do
+				_G[prefix..hideIndex]:Hide()
+				hideIndex=hideIndex+1
 			end
 
 			if col==0 then
